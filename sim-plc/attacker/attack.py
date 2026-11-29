@@ -178,7 +178,6 @@ def _starvation_hold_worker(worker_id):
         try:
             if client_sock is None:
                 client_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                client_sock.settimeout(2.0)
                 client_sock.connect((PLC_HOST, PLC_PORT))
             
             # Send periodic keep-alive frame to hold socket active
@@ -191,7 +190,6 @@ def _starvation_hold_worker(worker_id):
                 except Exception:
                     pass
             client_sock = None
-            time.sleep(0.2)
             
     if client_sock:
         try:
